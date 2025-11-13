@@ -1,0 +1,917 @@
+/* =========================================
+   GLOBAL VARIABLES & TYPOGRAPHY
+   ========================================= */
+:root {
+  --ewc-bg: #141414;
+  --ewc-card: #1A1A1A;
+  --ewc-main: #FFFFFF;
+  --ewc-text: #8E8E8E;
+  --ewc-err: #D9452D;
+  --ewc-border: rgba(255, 255, 255, 0.26);
+  --ewc-sub: rgba(255, 255, 255, 0.60);
+  --ewc-muted: rgba(255, 255, 255, 0.45);
+  --radius: 10px;
+
+  /* === TYPOGRAPHY === */
+  --ff-base: 'Catamaran', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --ff-accent: 'Raleway', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  --fs-h1: 50px;
+  --lh-h1: 100%;
+
+  --fs-body: 18px;
+  --lh-body: 25px;
+
+  --fs-label: 15px;
+  --lh-label: 20px;
+
+  --fs-small: 12px;
+  --lh-small: 16px;
+
+  --fs-micro: 10px;
+  --lh-micro: 20px;
+}
+
+/* =========================================
+   PAGE WRAPPER & TITLES
+   ========================================= */
+.ewc-wrap {
+  min-height: 953px;
+  padding: 80px 16px 40px;
+  background: var(--ewc-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ewc-text);
+  font-family: var(--ff-base);
+  position: relative;
+}
+
+.ewc-title {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-h1);
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 32px;
+  text-align: center;
+}
+
+/* Subtitle text under main title */
+.ewc-subtitle {
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 524px;
+  margin: 8px auto 48px;
+  text-align: center;
+}
+
+/* =========================================
+   DECORATIVE STICKER (I ❤ EW)
+   ========================================= */
+.ewc-sticker {
+  position: absolute;
+  left: calc(50% - 831px / 2 - 25px);
+  top: 239px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.ewc-sticker img {
+  display: block;
+  height: 132px;
+  width: 94px;
+}
+
+/* =========================================
+   MAIN CARD LAYOUT
+   ========================================= */
+.ewc-card {
+  position: relative;
+  width: 100%;
+  max-width: 831px;
+  height: 698px;
+  margin: 0 auto;
+  background: var(--ewc-card);
+  border: 1px solid var(--ewc-main);
+  border-radius: var(--radius);
+  padding: 30px 100px 40px;
+  box-sizing: border-box;
+}
+
+.ewc-card.no-divider::before {
+  display: none;
+}
+
+/* Vertical divider between left/right column */
+.ewc-card::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 48.33%;
+  width: 2px;
+  height: 587px;
+  background: var(--ewc-main);
+  opacity: 0.9;
+}
+
+/* =========================================
+   GRID: LEFT (UPLOAD) & RIGHT (FORM)
+   ========================================= */
+.ewc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  column-gap: 54px;
+  row-gap: 14px;
+  align-items: stretch;
+  height: 598px;
+}
+
+.ewc-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ewc-drop-wrap {
+  margin-top: 10px;
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+
+/* Right side form layout */
+.ewc-right {
+  display: grid;
+  grid-auto-rows: max-content;
+  margin-top: 2px;
+}
+
+/* =========================================
+   DRAG & DROP UPLOAD AREA
+   ========================================= */
+.ewc-drop {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 344px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  overflow: hidden;
+  color: #BABABA;
+
+  /* Smooth visual transitions */
+  transition:
+    background-color .2s ease,
+    box-shadow .2s ease,
+    color .2s ease,
+    transform .15s ease;
+}
+
+/* Dashed border frame (SVG background) */
+.ewc-drop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect x='0.5' y='0.5' width='99' height='99' fill='none' stroke='%23BABABA' stroke-width='1' stroke-dasharray='10 4' vector-effect='non-scaling-stroke' opacity='.45'/></svg>") 0 0 / 100% 100% no-repeat;
+}
+
+/* Optional focus state (disabled by design for now) */
+/* .ewc-drop:focus {
+  box-shadow: 0 0 0 1px #FFFFFF;
+} */
+
+.ewc-file {
+  display: none;
+}
+
+.ewc-drop-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ewc-drop-text {
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  width: 196px;
+  letter-spacing: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 15px 0 20px;
+}
+
+/* "Browse" link inside drop area */
+.ewc-drop-link {
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: #BABABA;
+  margin: 0;
+}
+
+.ewc-drop-link span {
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* Small helper text at the bottom of drop area */
+.ewc-drop-inner small {
+  display: block;
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 4px;
+  position: absolute;
+  bottom: 30px;
+  text-align: center;
+}
+
+/* Centered vertical alignment inside drop */
+.ewc-drop-center {
+  transform: translateY(-30px);
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Upload icon (cloud) */
+.ewc-cloud {
+  width: 91px;
+  height: 75px;
+  background: url('../images/icon-upload-1.svg') no-repeat center center;
+  background-size: contain;
+}
+
+/* Upload label under icon */
+.ewc-upload-label {
+  margin: 8px 0 0;
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Uploaded state (OK) */
+.ewc-drop.ok {
+  display: block;
+}
+
+.ewc-drop.ok .ewc-cloud {
+  background-image: url('../images/image-uploaded-receipt.png');
+  width: 164px;
+  height: 238px;
+  margin-top: 50px;
+}
+
+.ewc-drop.ok .ewc-upload-label {
+  color: #ffffff;
+  margin-top: 6px;
+}
+
+/* Card dimming when dragging over */
+.ewc-card.drag-hover .ewc-right,
+.ewc-card.drag-hover .field,
+.ewc-card.drag-hover .field--receipt {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.ewc-card.drag-hover .ewc-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ewc-card.drag-hover::before {
+  opacity: 0.26;
+}
+
+.ewc-card.drag-hover .ewc-drop,
+.ewc-card.drag-hover .ewc-drop * {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ewc-wrap.drag-hover .ewc-sticker {
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+/* Hover state while dragging file over drop zone */
+.ewc-drop.hover {
+  border-color: var(--ewc-main, #FFFFFF);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.ewc-drop.hover .ewc-drop-text {
+  visibility: hidden;
+  position: relative;
+}
+
+.ewc-drop.hover .ewc-drop-text::after {
+  content: "Ispusti datoteku";
+  visibility: visible;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-medium);
+  font-size: 20px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+.ewc-drop.hover .ewc-drop-link,
+.ewc-drop.hover .ewc-upload-label {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ewc-drop.hover .ewc-drop-inner small {
+  opacity: 0.7;
+  color: rgba(255, 255, 255, 0.20);
+  transition: opacity 0.15s ease;
+}
+
+.ewc-drop.hover .ewc-cloud {
+  opacity: 1;
+  transition:
+    opacity 0.15s ease,
+    background-image 0.15s ease;
+  background-image: url('../images/icon-upload.svg');
+}
+
+/* Unified transition for drop + inner elements */
+.ewc-drop,
+.ewc-drop * {
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* OK and hover state use white dashed border */
+.ewc-drop.hover::before,
+.ewc-drop.ok::before {
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect x='0.5' y='0.5' width='99' height='99' fill='none' stroke='%23FFFFFF' stroke-width='1' stroke-dasharray='10 4' vector-effect='non-scaling-stroke' opacity='.45'/></svg>") 0 0 / 100% 100% no-repeat;
+}
+
+/* Error state for drop */
+.ewc-drop.error {
+  display: block;
+  border: 1px solid var(--ewc-err);
+  border-radius: 10px;
+}
+
+.ewc-drop.error .ewc-cloud {
+  background-image: url('../images/image-error-upload.png');
+  width: 164px;
+  height: 238px;
+  margin-top: 50px;
+}
+
+.ewc-drop.error .ewc-upload-label {
+  color: var(--ewc-err);
+  margin-top: 6px;
+}
+
+.ewc-drop.error::before {
+  content: none;
+}
+
+/* Drop error text under field */
+.ewc-drop-wrap .ewc-drop-error-text {
+  position: absolute;
+  left: 18px;
+  bottom: -18px;
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ewc-err);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.ewc-drop-wrap .ewc-drop-error-text:empty {
+  display: none;
+}
+
+/* Centered layout for OK / error states */
+.ewc-drop.ok .ewc-drop-center,
+.ewc-drop.error .ewc-drop-center {
+  transform: none;
+}
+
+.ewc-drop.ok .ewc-drop-text,
+.ewc-drop.error .ewc-drop-text {
+  position: absolute;
+  bottom: 55px;
+  text-align: center;
+}
+
+.ewc-drop.ok .ewc-drop-link,
+.ewc-drop.error .ewc-drop-link {
+  position: absolute;
+  bottom: 30px;
+  margin: 0;
+  text-align: center;
+}
+
+/* Cloud state classes driven by JS */
+.ewc-cloud--uploaded {
+  background: url('../images/image-uploaded-receipt.png') no-repeat center center;
+  background-size: contain;
+}
+
+.ewc-cloud--error {
+  background: url('../images/image-error-upload.png') no-repeat center center;
+  background-size: contain;
+}
+
+.ewc-drop.ok small,
+.ewc-drop.error small {
+  display: none;
+}
+
+/* =========================================
+   RECEIPT FIELD
+   ========================================= */
+.field--receipt {
+  margin-top: 18px;
+}
+
+/* =========================================
+   GENERIC FIELD WRAPPER & HINT
+   ========================================= */
+.field {
+  position: relative;
+  margin-top: 8px;
+  padding-bottom: 18px;
+}
+
+.field span {
+  display: none;
+}
+
+/* "Required" helper text under field */
+.ewc-required-hint {
+  position: absolute;
+  left: 18px;
+  bottom: 0;
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ewc-muted);
+  pointer-events: none;
+}
+
+.field-error .ewc-required-hint {
+  display: none;
+}
+
+/* Floating label above inputs/selects */
+.field--floating span {
+  display: block;
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  padding: 0 4px;
+  background: var(--ewc-card);
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  letter-spacing: 0;
+  color: #FFFFFF;
+  pointer-events: none;
+}
+
+/* Fix for floating label when used with <select> */
+.field--floating:has(select) > span {
+  z-index: 3;
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  padding: 0 6px;
+  background: var(--ewc-card);
+}
+
+/* =========================================
+   TEXT INPUTS & PLACEHOLDER STYLES
+   ========================================= */
+.ewc-grid input[type=text],
+.ewc-grid input[type=email],
+.ewc-grid input[type=tel] {
+  width: 100%;
+  height: 42px;
+  padding: 14px 18px;
+  border-radius: 5px;
+  border: 1px solid var(--ewc-border);
+  background: var(--ewc-card);
+  color: var(--ewc-text);
+  box-sizing: border-box;
+  font-size: var(--fs-label);
+}
+
+.ewc-grid input::placeholder {
+  color: var(--ewc-muted);
+  letter-spacing: .15px;
+}
+
+.ewc-grid input:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px #FFFFFF;
+}
+
+.ewc-grid input.error,
+.ewc-grid input[aria-invalid="true"] {
+  border-color: var(--ewc-err);
+}
+
+/* =========================================
+   CUSTOM SELECT (COUNTRY + FLAG)
+   ========================================= */
+.ewc-select {
+  position: relative;
+}
+
+.ewc-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  height: 42px;
+  padding: 10px 46px 10px 46px;
+  border-radius: 10px;
+  border: 1px solid var(--ewc-border);
+  background: var(--ewc-card);
+  color: var(--ewc-text);
+  font-family: inherit;
+  font-size: var(--fs-label);
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 24px 18px;
+  transition: box-shadow .2s ease;
+}
+
+.ewc-select::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  background: url('../images/icon-arrow-down.svg') no-repeat center / contain;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.ewc-select select:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px #FFFFFF;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+   ========================================= */
+.ewc-btn {
+  position: relative;
+  display: block;
+  width: 180px;
+  height: 40px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+  border: none;
+  background: var(--ewc-err);
+  color: #fff;
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+  line-height: 40px;
+  text-align: center;
+  letter-spacing: 0;
+  cursor: pointer;
+  overflow: visible;
+  z-index: 1;
+  transition:
+    transform .15s ease,
+    filter .15s ease,
+    box-shadow .15s ease;
+}
+
+/* Decorative graphics above/below button */
+.ewc-btn::before,
+.ewc-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition:
+    opacity .15s ease,
+    transform .15s ease;
+}
+
+.ewc-btn::before {
+  top: -9px;
+  background-image: url('../images/bg-ukras-top.png');
+}
+
+.ewc-btn::after {
+  bottom: -10px;
+  background-image: url('../images/bg-ukras-bottom.png');
+}
+
+/* Hover & focus states */
+.ewc-btn:focus {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.ewc-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.ewc-btn:hover::before,
+.ewc-btn:hover::after {
+  opacity: 1;
+}
+
+/* Active (pressed) state */
+.ewc-btn:active {
+  transform: translateY(0);
+}
+
+/* Loading state (used by JS if needed) */
+.ewc-btn.is-loading {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+/* =========================================
+   SUCCESS / ERROR STATE SCREEN
+   ========================================= */
+.ewc-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  /* Smooth entrance animation */
+  opacity: 0;
+  transform: translateY(6px);
+  animation: ewc-state-in 0.25s ease-out forwards;
+}
+
+.ewc-wrapper {
+  width: 500px;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  opacity: 1;
+}
+
+.ewc-state-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ewc-content {
+  width: 500px;
+  height: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  opacity: 1;
+}
+
+.ewc-content h1 {
+  font-family: var(--ff-base);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.ewc-content p {
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: #BABABA;
+  text-align: center;
+  margin: 0;
+}
+
+.ewc-content .ewc-btn {
+  margin-top: 8px;
+}
+
+/* =========================================
+   VALIDATION STATES & ERROR MESSAGES
+   ========================================= */
+.field-error {
+  position: relative;
+}
+
+.field-error input,
+.field-error select {
+  border-color: var(--ewc-err) !important;
+}
+
+/* Per-field error text (under input) */
+.ewc-error-text {
+  position: absolute;
+  left: 18px;
+  bottom: 0;
+  font-family: var(--ff-accent);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ewc-err);
+  pointer-events: none;
+
+  /* Smooth fade/slide-in */
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+/* When wrapper has .field-error, show error text */
+.field-error .ewc-error-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   ANIMATIONS (STATE IN)
+   ========================================= */
+   
+/* Fade/slide-in for success/error full-screen state */
+@keyframes ewc-state-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   MEDIA QUERIES
+   ========================================= */
+
+/* === TABLET (medium) === */
+@media (max-width: 980px){
+
+  .ewc-wrap{
+    padding:56px 12px 28px;
+  }
+  .ewc-title{ font-size:36px; margin-bottom:20px; }
+  .ewc-subtitle{
+    max-width:90%;
+    font-size:16px; line-height:22px;
+    margin:8px auto 24px;
+  }
+
+  .ewc-sticker{ position:static; margin:0 0 12px; }
+
+  .ewc-card{
+    max-width:100%;
+    height:auto;
+    padding:24px 16px;
+  }
+  .ewc-card::before{ display:none; }
+
+  .ewc-grid{
+    grid-template-columns:1fr;
+    column-gap:0;
+    row-gap:18px;
+    height:auto;
+    align-items:start;
+  }
+  .ewc-right{ margin-top:6px; }
+
+  .ewc-drop-wrap{
+    margin-top:0;
+    position:relative;
+  }
+  .ewc-drop{
+    min-height:220px;
+  }
+
+  .ewc-drop-inner{ transform: translateY(-18px); }
+  .ewc-drop.ok .ewc-drop-inner,
+  .ewc-drop.error .ewc-drop-inner{ transform:none; }
+
+  .ewc-cloud{ width:72px; height:72px; }
+
+  .ewc-drop-text{
+    width:auto;
+    margin:10px 0 12px;
+  }
+
+  .ewc-drop-inner small{
+    bottom:14px;
+  }
+
+  .ewc-drop.ok .ewc-drop-text,
+  .ewc-drop.error .ewc-drop-text{
+    bottom:50px;
+  }
+  .ewc-drop.ok .ewc-drop-link,
+  .ewc-drop.error .ewc-drop-link{
+    bottom:28px;
+  }
+
+  .ewc-drop.ok .ewc-cloud,
+  .ewc-drop.error .ewc-cloud{
+    margin-top:24px;
+    width:140px; height:200px;
+  }
+
+  .ewc-drop-wrap .ewc-drop-error-text{
+    left:14px;
+    bottom:-16px;
+  }
+
+  .field{ padding-bottom:16px; }
+  .ewc-grid input[type=text],
+  .ewc-grid input[type=email],
+  .ewc-grid input[type=tel]{
+    height:40px; padding:12px 16px;
+  }
+  .ewc-select select{
+    height:40px; padding:8px 40px 10px 44px;
+  }
+
+  .ewc-btn{
+    width:100%;
+    max-width:260px;
+    margin:28px auto 0;
+  }
+}
+
+/* MOBILE (small) */
+@media (max-width: 480px){
+  :root{
+    --fs-h1:34px;
+    --fs-body:16px;
+    --fs-label:14px;
+    --fs-small:11px;
+    --fs-micro:10px;
+  }
+
+  .ewc-drop{ min-height:350px; }
+  .ewc-cloud{ width:64px; height:64px; }
+
+  .ewc-drop-inner small{ bottom:12px; }
+
+  .ewc-btn{ max-width:220px; }
+}
