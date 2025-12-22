@@ -1,5 +1,10 @@
 # Enterwell Contest - Plugin
 
+![PHP](https://img.shields.io/badge/PHP-7.4%2B-blue)
+![WordPress](https://img.shields.io/badge/WordPress-Plugin-blue)
+![AJAX](https://img.shields.io/badge/AJAX-Enabled-orange)
+![Security](https://img.shields.io/badge/Security-Nonces%20%7C%20Validation-green)
+
 Shortcode: `[ewc_form]`
 
 ## Install
