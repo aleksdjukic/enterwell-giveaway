@@ -36,6 +36,10 @@ Shortcode: `[ewc_form]`
 2. U WP Admin → Contest prijave → **Postavke**, upiši **Site key** i **Secret key**.
 3. Skripta se automatski uključuje, token se šalje i verifikuje server-side.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for version history and notable changes.
+
 
 ## Screenshots
 
